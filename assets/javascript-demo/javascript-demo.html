@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>JavaScript Demo &mdash; Age Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#0d0e12;--ink2:#1a1c24;--ink3:#242733;--line:rgba(255,255,255,.08);--accent:#f76f8e;--accent2:#f7c26f;--muted:#8b8fa8;--ff-h:'Syne',sans-serif;--ff-b:'DM Sans',sans-serif}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--ff-b);background:var(--ink);color:#e8e9f0;min-height:100vh}
+    /* Animated background */
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 600px 500px at 70% 20%,rgba(247,111,142,.12) 0%,transparent 70%),radial-gradient(ellipse 400px 400px at 20% 80%,rgba(247,198,111,.08) 0%,transparent 70%);z-index:0}
+    header{position:relative;z-index:2;background:rgba(26,28,36,.95);border-bottom:1px solid var(--line);padding:18px 5vw;display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px)}
+    .h-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);flex-shrink:0}
+    header h1{font-family:var(--ff-h);font-size:1rem;font-weight:700}
+    .back{margin-left:auto;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 14px;border-radius:20px;text-decoration:none;transition:color .2s,border-color .2s}
+    .back:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+    main{position:relative;z-index:1;max-width:500px;margin:52px auto;padding:0 20px 70px}
+    .calc-box{background:rgba(26,28,36,.9);border:1px solid var(--line);border-radius:24px;padding:38px;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+    .calc-box::before{content:'';position:absolute;top:-80px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(247,111,142,.2) 0%,transparent 70%);pointer-events:none}
+    .calc-tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);background:rgba(247,111,142,.1);border:1px solid rgba(247,111,142,.3);padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:16px}
+    h2{font-family:var(--ff-h);font-size:1.9rem;font-weight:800;letter-spacing:-1px;margin-bottom:6px;line-height:1}
+    .desc{font-size:.85rem;color:var(--muted);margin-bottom:28px;line-height:1.6}
+    label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+    input[type=date]{width:100%;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:var(--ff-b);color:#e8e9f0;transition:border-color .25s,background .25s,box-shadow .25s;margin-bottom:6px}
+    input[type=date]:focus{outline:none;border-color:var(--accent);background:rgba(247,111,142,.06);box-shadow:0 0 0 3px rgba(247,111,142,.12)}
+    input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
+    .error{font-size:.8rem;color:#f76f8e;margin-bottom:10px;display:none;padding:8px 12px;background:rgba(247,111,142,.08);border:1px solid rgba(247,111,142,.25);border-radius:8px}
+    .calc-btn{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:.97rem;font-weight:700;font-family:var(--ff-b);cursor:pointer;transition:transform .25s,box-shadow .25s,background .2s;box-shadow:0 4px 22px rgba(247,111,142,.4);letter-spacing:.4px}
+    .calc-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(247,111,142,.55);background:#ff8fa8}
+    /* RESULT */
+    #result{margin-top:28px;display:none}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .r-box{background:var(--ink3);border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center;transition:border-color .3s,transform .3s}
+    .r-box:hover{border-color:rgba(247,111,142,.35);transform:translateY(-3px)}
+    .r-num{font-family:var(--ff-h);font-size:2.2rem;font-weight:800;color:#fff;line-height:1;display:block}
+    .r-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;display:block}
+    .r-info{background:var(--ink3);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .r-info p{font-size:.85rem;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+    .r-info p:last-child{border-bottom:none;padding-bottom:0}
+    .r-info p strong{color:#e8e9f0;font-weight:500}
+    .r-info p span.ico{font-size:1rem}
+    footer{position:relative;z-index:1;text-align:center;padding:20px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+    /* bounce animation for result boxes */
+    @keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+    .r-box.pop{animation:pop .4s cubic-bezier(.22,.68,0,1.2) forwards}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-dot"></div>
+    <h1>JavaScript Demo &mdash; Age Calculator</h1>
+    <a href="../../index.html" class="back">&larr; Portfolio</a>
+  </header>
+
+  <main>
+    <div class="calc-box">
+      <div class="calc-tag">JS Demo</div>
+      <h2>Age Calculator</h2>
+      <p class="desc">Enter your date of birth to get your exact age in years, months, and days — plus extra fun stats.</p>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" max="" aria-describedby="errorMsg"/>
+      <p class="error" id="errorMsg" role="alert"></p>
+
+      <button class="calc-btn" onclick="calculateAge()">Calculate My Age</button>
+
+      <div id="result" aria-live="polite">
+        <div class="result-grid">
+          <div class="r-box" id="boxY"><span class="r-num" id="rY">0</span><span class="r-lbl">Years</span></div>
+          <div class="r-box" id="boxM"><span class="r-num" id="rM">0</span><span class="r-lbl">Months</span></div>
+          <div class="r-box" id="boxD"><span class="r-num" id="rD">0</span><span class="r-lbl">Days</span></div>
+        </div>
+        <div class="r-info">
+          <p><span class="ico">&#128197;</span> <strong id="infoTotal"></strong></p>
+          <p><span class="ico">&#128336;</span> <strong id="infoWeeks"></strong></p>
+          <p><span class="ico">&#127881;</span> <strong id="infoBirthday"></strong></p>
+          <p><span class="ico">&#127774;</span> <strong id="infoDayName"></strong></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>JavaScript Demo &mdash; Web Development ePortfolio</footer>
+
+  <script>
+    // Set max to today
+    document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+    function calculateAge() {
+      const val = document.getElementById('dob').value;
+      const err = document.getElementById('errorMsg');
+      const res = document.getElementById('result');
+
+      if (!val) {
+        err.textContent = 'Please enter your date of birth.';
+        err.style.display = 'block';
+        res.style.display = 'none';
+        return;
+      }
+
+      const dob = new Date(val);
+      const now = new Date();
+
+      if (dob > now) {
+        err.textContent = 'Date of birth cannot be in the future.';
+        err.style.display = 'block';
+        res.style.display = 'none';
+        return;
+      }
+
+      err.style.display = 'none';
+
+      // Calculate exact age
+      let years  = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth()    - dob.getMonth();
+      let days   = now.getDate()     - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      }
+      if (months < 0) { years--; months += 12; }
+
+      // Extra stats
+      const msDay     = 86400000;
+      const totalDays = Math.floor((now - dob) / msDay);
+      const totalWeeks= Math.floor(totalDays / 7);
+      const days7     = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const bornDay   = days7[dob.getDay()];
+
+      let nextBD = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBD <= now) nextBD.setFullYear(now.getFullYear() + 1);
+      const daysLeft = Math.ceil((nextBD - now) / msDay);
+
+      // Update UI
+      document.getElementById('rY').textContent = years;
+      document.getElementById('rM').textContent = months;
+      document.getElementById('rD').textContent = days;
+
+      document.getElementById('infoTotal').textContent    = totalDays.toLocaleString() + ' total days lived';
+      document.getElementById('infoWeeks').textContent    = totalWeeks.toLocaleString() + ' total weeks';
+      document.getElementById('infoBirthday').textContent = daysLeft === 0 ? 'Your birthday is TODAY! \u{1F382}' : 'Next birthday in ' + daysLeft + (daysLeft === 1 ? ' day' : ' days');
+      document.getElementById('infoDayName').textContent  = 'You were born on a ' + bornDay;
+
+      // Animate boxes
+      ['boxY','boxM','boxD'].forEach(function(id, i) {
+        const el = document.getElementById(id);
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        setTimeout(function(){ el.classList.add('pop'); }, i * 80);
+      });
+
+      res.style.display = 'block';
+    }
+
+    document.getElementById('dob').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') calculateAge();
+    });
+  </script>
+</body>
+</html>

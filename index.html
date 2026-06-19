@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Dev ePortfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#"><span class="logo-dot"></span>Portfolio</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nl">Home</a></li>
+        <li><a href="#about" class="nl">About</a></li>
+        <li><a href="#demos" class="nl">Demos</a></li>
+        <li><a href="#docs" class="nl">Docs</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mm-link">Home</a>
+      <a href="#about" class="mm-link">About</a>
+      <a href="#demos" class="mm-link">Demos</a>
+      <a href="#docs" class="mm-link">Docs</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag fade-up" style="--d:.1s">Web Development Module</div>
+      <h1 class="hero-title fade-up" style="--d:.22s">
+        <span class="line">Creative</span>
+        <span class="line accent-line">ePortfolio</span>
+      </h1>
+      <p class="hero-sub fade-up" style="--d:.38s">
+        Demonstrating mastery of <em>HTML</em>, <em>CSS</em>, <em>Bootstrap</em> &amp; <em>JavaScript</em> through four interactive projects.
+      </p>
+      <div class="hero-ctas fade-up" style="--d:.5s">
+        <a href="#demos" class="btn-primary">View Demos</a>
+        <a href="#docs" class="btn-ghost">Documentation</a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section id="about" class="sec">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="sec-label">About</div>
+          <h2 class="sec-title">Building the web,<br><em>one layer at a time.</em></h2>
+        </div>
+        <div class="about-right">
+          <p>This ePortfolio was created as part of a university web development module. Each section showcases a hands-on project demonstrating understanding of a core front-end technology.</p>
+          <p>From writing clean semantic HTML to engineering interactive JavaScript tools, each demo reflects real learning applied to real-world challenges.</p>
+          <div class="stats">
+            <div><span class="stat-n">4</span><span class="stat-l">Live Demos</span></div>
+            <div><span class="stat-n">4</span><span class="stat-l">PDF Reports</span></div>
+            <div><span class="stat-n">1</span><span class="stat-l">Portfolio</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-label">Projects</div>
+        <h2 class="sec-title">Demo Pages</h2>
+        <p class="sec-sub">Click any card to open the live demo in a new tab.</p>
+      </div>
+      <div class="demos-grid">
+
+        <a href="assets/html-demo/html-demo.html" target="_blank" class="dc" data-c="html">
+          <div class="dc-bg html-bg"></div>
+          <div class="dc-body">
+            <div class="dc-tech">HTML5</div>
+            <h3 class="dc-title">Registration<br>Form</h3>
+            <p class="dc-desc">Semantic HTML5 form with fieldsets, accessible labels, and built-in input validation.</p>
+            <div class="dc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+          <div class="dc-num">01</div>
+        </a>
+
+        <a href="assets/css-demo/css-demo.html" target="_blank" class="dc" data-c="css">
+          <div class="dc-bg css-bg"></div>
+          <div class="dc-body">
+            <div class="dc-tech">CSS3</div>
+            <h3 class="dc-title">Product<br>Cards</h3>
+            <p class="dc-desc">CSS Flexbox grid with custom properties, gradient accents, and layered hover transitions.</p>
+            <div class="dc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+          <div class="dc-num">02</div>
+        </a>
+
+        <a href="assets/bootstrap-demo/bootstrap-demo.html" target="_blank" class="dc" data-c="bs">
+          <div class="dc-bg bs-bg"></div>
+          <div class="dc-body">
+            <div class="dc-tech">Bootstrap 5</div>
+            <h3 class="dc-title">Team<br>Profile</h3>
+            <p class="dc-desc">Responsive team page using Bootstrap's grid, navbar, cards, and utility classes.</p>
+            <div class="dc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+          <div class="dc-num">03</div>
+        </a>
+
+        <a href="assets/javascript-demo/javascript-demo.html" target="_blank" class="dc featured" data-c="js">
+          <div class="dc-bg js-bg"></div>
+          <div class="dc-body">
+            <div class="dc-tech">JavaScript</div>
+            <h3 class="dc-title">Age<br>Calculator</h3>
+            <p class="dc-desc">Interactive tool calculating your exact age in years, months, days — with next birthday countdown and fun stats.</p>
+            <div class="dc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+          <div class="dc-num">04</div>
+          <div class="feat-badge">Featured</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="docs" class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-label">Documentation</div>
+        <h2 class="sec-title">PDF Reports</h2>
+        <p class="sec-sub">Written reports for each topic covered in this portfolio.</p>
+      </div>
+      <div class="docs-grid">
+        <a href="assets/docs/HTML.pdf" target="_blank" class="doc-card">
+          <div class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="doc-info"><span class="doc-lbl">Report 01</span><strong>HTML</strong></div>
+          <div class="doc-arr">&rarr;</div>
+        </a>
+        <a href="assets/docs/CSS.pdf" target="_blank" class="doc-card">
+          <div class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="doc-info"><span class="doc-lbl">Report 02</span><strong>CSS</strong></div>
+          <div class="doc-arr">&rarr;</div>
+        </a>
+        <a href="assets/docs/Bootstrap.pdf" target="_blank" class="doc-card">
+          <div class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="doc-info"><span class="doc-lbl">Report 03</span><strong>Bootstrap</strong></div>
+          <div class="doc-arr">&rarr;</div>
+        </a>
+        <a href="assets/docs/JavaScript.pdf" target="_blank" class="doc-card">
+          <div class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="doc-info"><span class="doc-lbl">Report 04</span><strong>JavaScript</strong></div>
+          <div class="doc-arr">&rarr;</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-inner">
+        <div class="foot-brand"><span class="logo-dot"></span>Web Dev ePortfolio</div>
+        <p class="foot-note">&copy; 2026 &mdash; University Submission &mdash; Web Development Module</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

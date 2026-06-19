@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>CSS Demo &mdash; Product Cards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#0d0e12;--ink2:#1a1c24;--line:rgba(255,255,255,.08);--accent:#5be8b0;--muted:#8b8fa8;--ff-h:'Syne',sans-serif;--ff-b:'DM Sans',sans-serif}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--ff-b);background:var(--ink);color:#e8e9f0;min-height:100vh}
+    header{background:var(--ink2);border-bottom:1px solid var(--line);padding:18px 5vw;display:flex;align-items:center;gap:12px}
+    .h-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex-shrink:0}
+    header h1{font-family:var(--ff-h);font-size:1rem;font-weight:700}
+    .back{margin-left:auto;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 14px;border-radius:20px;text-decoration:none;transition:color .2s,border-color .2s}
+    .back:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+    .page-intro{text-align:center;padding:52px 20px 32px}
+    .page-intro h2{font-family:var(--ff-h);font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-1px;margin-bottom:10px}
+    .page-intro p{font-size:.9rem;color:var(--muted)}
+    .grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:10px 5vw 60px;max-width:1020px;margin:0 auto}
+    .card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;width:280px;overflow:hidden;position:relative;transition:transform .35s cubic-bezier(.22,.68,0,1.2),box-shadow .35s,border-color .3s;cursor:pointer}
+    .card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 28px 60px rgba(0,0,0,.5);border-color:rgba(91,232,176,.3)}
+    .card-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative;overflow:hidden}
+    .card-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.3));transition:opacity .3s}
+    .t1{background:linear-gradient(135deg,#1a1c24,#2d2040)}
+    .t2{background:linear-gradient(135deg,#0d2020,#1a3030)}
+    .t3{background:linear-gradient(135deg,#1a2020,#102828)}
+    .t4{background:linear-gradient(135deg,#201a10,#2d2218)}
+    .t5{background:linear-gradient(135deg,#121a28,#1a2840)}
+    .t6{background:linear-gradient(135deg,#200d20,#2d1a2d)}
+    .card-body{padding:20px}
+    .card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .card-name{font-family:var(--ff-h);font-size:1rem;font-weight:700;color:#fff;line-height:1.2}
+    .badge{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+    .badge-new{background:rgba(91,232,176,.15);color:#5be8b0;border:1px solid rgba(91,232,176,.35)}
+    .badge-sale{background:rgba(247,111,142,.15);color:#f76f8e;border:1px solid rgba(247,111,142,.35)}
+    .badge-hot{background:rgba(247,198,111,.15);color:#f7c26f;border:1px solid rgba(247,198,111,.35)}
+    .card-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:16px;font-weight:300}
+    .card-footer{display:flex;align-items:center;justify-content:space-between}
+    .price{font-family:var(--ff-h);font-size:1.15rem;font-weight:800;color:#5be8b0}
+    .buy-btn{padding:8px 18px;background:rgba(91,232,176,.12);color:#5be8b0;border:1px solid rgba(91,232,176,.35);border-radius:20px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:var(--ff-b);transition:background .25s,transform .25s,box-shadow .25s}
+    .buy-btn:hover{background:rgba(91,232,176,.25);transform:scale(1.05);box-shadow:0 4px 14px rgba(91,232,176,.2)}
+    /* hover reveal overlay */
+    .card-overlay{position:absolute;inset:0;background:rgba(13,14,18,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .3s}
+    .card:hover .card-overlay{opacity:1}
+    .ov-btn{padding:10px 28px;background:#5be8b0;color:#0d0e12;border:none;border-radius:20px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--ff-b);transition:transform .2s}
+    .ov-btn:hover{transform:scale(1.05)}
+    .ov-wish{background:transparent;color:#5be8b0;border:1px solid rgba(91,232,176,.4)}
+    footer{text-align:center;padding:20px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-dot"></div>
+    <h1>CSS Demo &mdash; Product Cards with Flexbox &amp; Hover Effects</h1>
+    <a href="../../index.html" class="back">&larr; Portfolio</a>
+  </header>
+  <div class="page-intro">
+    <h2>Featured Products</h2>
+    <p>Cards built using CSS Flexbox, custom properties, gradient backgrounds, and multi-layer hover transitions.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-overlay">
+        <button class="ov-btn">Add to Cart</button>
+        <button class="ov-btn ov-wish">Wishlist</button>
+      </div>
+      <div class="card-thumb t1">&#128250;</div>
+      <div class="card-body">
+        <div class="card-header"><div class="card-name">4K Smart TV</div><span class="badge badge-hot">Hot</span></div>
+        <p class="card-desc">55-inch 4K UHD with built-in streaming apps and voice control support.</p>
+        <div class="card-footer"><span class="price">£499.99</span><button class="buy-btn">Buy Now</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-overlay">
+        <button class="ov-btn">Add to Cart</button>
+        <button class="ov-btn ov-wish">Wishlist</button>
+      </div>
+      <div class="card-thumb t2">&#128241;</div>
+      <div class="card-body">
+        <div class="card-header"><div class="card-name">Smartphone Pro</div><span class="badge badge-new">New</span></div>
+        <p class="card-desc">6.7-inch AMOLED, triple camera system, and all-day battery life.</p>
+        <div class="card-footer"><span class="price">£749.00</span><button class="buy-btn">Buy Now</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-overlay">
+        <button class="ov-btn">Add to Cart</button>
+        <button class="ov-btn ov-wish">Wishlist</button>
+      </div>
+      <div class="card-thumb t3">&#128187;</div>
+      <div class="card-body">
+        <div class="card-header"><div class="card-name">Laptop Ultra</div><span class="badge badge-sale">Sale</span></div>
+        <p class="card-desc">Lightweight 14-inch with 12-hour battery and fast NVMe SSD storage.</p>
+        <div class="card-footer"><span class="price">£899.00</span><button class="buy-btn">Buy Now</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-overlay">
+        <button class="ov-btn">Add to Cart</button>
+        <button class="ov-btn ov-wish">Wishlist</button>
+      </div>
+      <div class="card-thumb t4">&#127911;</div>
+      <div class="card-body">
+        <div class="card-header"><div class="card-name">Wireless Earbuds</div><span class="badge badge-new">New</span></div>
+        <p class="card-desc">True wireless with active noise cancellation and 30hr total playtime.</p>
+        <div class="card-footer"><span class="price">£89.99</span><button class="buy-btn">Buy Now</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-overlay">
+        <button class="ov-btn">Add to Cart</button>
+        <button class="ov-btn ov-wish">Wishlist</button>
+      </div>
+      <div class="card-thumb t5">&#9201;</div>
+      <div class="card-body">
+        <div class="card-header"><div class="card-name">Smart Watch</div><span class="badge badge-hot">Hot</span></div>
+        <p class="card-desc">GPS, heart rate monitor, and fitness tracking in a slim design.</p>
+        <div class="card-footer"><span class="price">£199.00</span><button class="buy-btn">Buy Now</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-overlay">
+        <button class="ov-btn">Add to Cart</button>
+        <button class="ov-btn ov-wish">Wishlist</button>
+      </div>
+      <div class="card-thumb t6">&#128247;</div>
+      <div class="card-body">
+        <div class="card-header"><div class="card-name">Digital Camera</div><span class="badge badge-sale">Sale</span></div>
+        <p class="card-desc">24MP mirrorless with 4K video recording and interchangeable lenses.</p>
+        <div class="card-footer"><span class="price">£649.00</span><button class="buy-btn">Buy Now</button></div>
+      </div>
+    </div>
+
+  </div>
+  <footer>CSS Demo &mdash; Web Development ePortfolio</footer>
+</body>
+</html>
